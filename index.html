@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Innovation · Play Race01</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- Original resource silhouettes share a 32-unit drawing grid. The broad
+     cutouts keep the symbols legible in the small player totals. Inheriting
+     the ink color also lets the same drawings print dark in effect text. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A crenellated keep with arrow slits and an open arched gate. -->
+    <symbol id="resource-castle" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M3 3h5v5h5V3h6v5h5V3h5v9l-3 3 2 11h2v3H19v-6a3 3 0 0 0-6 0v6H2v-3h2l2-11-3-3ZM9 12v5h3v-5Zm11 0v5h3v-5Z"/>
+    </symbol>
+    <!-- A pointed diadem with a diamond and a separate band. -->
+    <symbol id="resource-crown" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M2 8 11 15 16 4 21 15 30 8 26 23H6ZM16 14l-3 4 3 3 3-3ZM6 25h20v3H6Z"/>
+      <circle cx="3" cy="8" r="2.1"/><circle cx="16" cy="4.5" r="2.4"/><circle cx="29" cy="8" r="2.1"/>
+    </symbol>
+    <!-- The curved stem continues into the vein cut out of the leaf. -->
+    <symbol id="resource-leaf" viewBox="0 0 32 32">
+      <path d="M2 28 6 22C1 7 19 8 29 2c1 17-4 27-19 23l-5 6Zm5-5c8-3 13-8 17-14C17 15 11 15 7 23Z" fill-rule="evenodd"/>
+    </symbol>
+    <!-- The open filament and two screw threads distinguish the bulb. -->
+    <symbol id="resource-lightbulb" viewBox="0 0 32 32">
+      <path d="M11 22C11 18 5.5 16 5.5 11a10.5 10 0 1 1 21 0C26.5 16 21 18 21 22h-3.5v-6l4-5-2-1.5-3.5 4-3.5-4-2 1.5 4 5v6ZM11 24h10v2.5H11Zm1 4.5h8L18 31h-4Z"/>
+    </symbol>
+    <!-- A tall chimney, sawtooth roof and three punched windows. -->
+    <symbol id="resource-factory" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M2 29 3 4h6l1 13 10-7v7l10-7v19ZM6 21v4h4v-4Zm8 0v4h4v-4Zm8 0v4h4v-4Z"/>
+    </symbol>
+    <!-- A round dial with hands of different lengths, visible at 20px. -->
+    <symbol id="resource-clock" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="3.5">
+        <circle cx="16" cy="16" r="12.6"/>
+        <path stroke-linecap="round" d="M16 8v8l5 3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="brand">Innovation <span>vs Race01</span></div>
+  <form id="newgame" autocomplete="off">
+    <label>Seat
+      <select id="seat"><option value="random">Random</option><option value="0">Player 1</option><option value="1">Player 2</option></select>
+    </label>
+    <button type="submit" disabled>New game</button>
+    <label>Animations
+      <select id="anim"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="off">Off</option></select>
+    </label>
+  </form>
+  <div id="status"></div>
+</header>
+
+<div id="layout">
+  <div id="left">
+    <div id="statusbar" role="status"><div class="title">Connecting to Race01…</div></div>
+    <div id="play">
+      <div id="tables">
+        <section class="ppanel" id="panel-me"></section>
+        <section class="ppanel" id="panel-opp"></section>
+        <!-- Keep the latest opponent turn visible while the player responds. -->
+        <section id="opponent-turn" aria-labelledby="opponent-recap-title" hidden>
+          <h2 id="opponent-recap-title">Opponent’s last action</h2>
+          <div class="steps" role="log"></div>
+        </section>
+      </div>
+      <div id="center">
+        <div class="ctitle">Decks</div>
+        <div id="decks"></div>
+        <div class="ctitle">Available achievements</div>
+        <div id="achievements"></div>
+        <div class="ctitle">Special achievements</div>
+        <div id="specials"></div>
+      </div>
+    </div>
+  </div>
+  <aside id="right">
+    <div id="summaries"></div>
+    <div id="log"></div>
+  </aside>
+</div>
+<div id="pileview"></div>
+<div id="tooltip"></div>
+<div id="toast"></div>
+<!-- Only the affirmative button submits a dogma. Escape and Cancel leave
+     the current decision open, with Cancel focused to avoid stray Enters. -->
+<dialog id="dogma-confirm" aria-labelledby="dogma-title" aria-describedby="dogma-reason">
+  <form method="dialog">
+    <h2 id="dogma-title"></h2>
+    <p id="dogma-counts"></p>
+    <p id="dogma-reason"></p>
+    <div class="actions">
+      <button class="bgabtn gray" value="cancel" autofocus>Cancel</button>
+      <button class="bgabtn" value="activate">Activate anyway</button>
+    </div>
+  </form>
+</dialog>
+<script src="./app.js"></script>
+</body>
+</html>
